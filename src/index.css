@@ -1,1 +1,33 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply font-['Roboto',Arial] text-[#212121] m-0;
+  }
+
+  p {
+    @apply m-0;
+  }
+
+  button {
+    @apply text-[14px] cursor-pointer font-['Roboto',Arial];
+  }
+
+  select {
+    @apply cursor-pointer text-[#212121] bg-white border border-[#c8c8c8]
+      rounded-[5px] px-[5px] py-[3px] text-[15px]
+      shadow-[0_1px_3px_rgba(200,200,200,0.2)]
+      font-['Roboto',Arial];
+  }
+
+  input,
+  select,
+  button {
+    @apply font-['Roboto',Arial];
+  }
+
+  select:focus,
+  input:focus {
+    @apply outline-2 outline-[#198754];
+  }
+}
