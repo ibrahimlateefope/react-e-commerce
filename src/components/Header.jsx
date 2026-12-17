@@ -1,11 +1,11 @@
-import React from "react";
+import React from 'react';
 import whiteLogo from "../images/logo-white.png";
 import mobileWhiteLogo from "../images/mobile-logo-white.png";
 import searchIcon from "../images/icons/search-icon.png";
 import cartIcon from "../images/icons/cart-icon.png";
 const Header = () => {
   return (
-    <header className="bg-green-900 px-6.5 py-2.5 flex justify-between items-center text-white overflow-x-hidden font-bold sm:text-2xl sm:px-10 sm:py-5">
+    <header className="bg-green-900 px-6.5 py-2.5 flex justify-between items-center text-white overflow-x-hidden font-bold sm:text-2xl sm:px-10 sm:py-5 fixed top-0 left-0 right-0">
       <div className="min-w-5">
         <a href="index.html" className="header-link">
           <img className="hidden sm:block w-60" src={whiteLogo} />

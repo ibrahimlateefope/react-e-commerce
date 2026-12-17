@@ -7,12 +7,12 @@ const Home = () => {
     <>
       <Header />
 
-      <div className="home-page">
+      <main className="mt-14">
         <section className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
           {products.map(({ id, image, name, rating, priceCents, keywords }) => {
             return (
               <div
-                className="flex flex-col pt-10 p-6.25 border-r border-b max-w-160"
+                className={`flex flex-col pt-10 p-6.25 border-r border-b ${products.length===1?`max-w-1/2`:`max-w-160`}`}
                 key={id}
               >
                 <div className="flex justify-center items-center h-45 mb-5">
@@ -72,7 +72,7 @@ const Home = () => {
             );
           })}
         </section>
-      </div>
+      </main>
     </>
   );
 };
