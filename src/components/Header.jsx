@@ -6,7 +6,7 @@ import cartIcon from "../images/icons/cart-icon.png";
 import { Link } from "react-router";
 const Header = () => {
   return (
-    <header className="bg-green-900 px-6.5 py-2.5 flex justify-between items-center text-white overflow-x-hidden font-bold sm:text-2xl sm:px-10 sm:py-5 fixed top-0 left-0 right-0">
+    <header className="bg-green-900 px-6.5 py-2.5 flex justify-between items-center text-white overflow-x-hidden font-bold sm:text-2xl sm:px-10 sm:py-5 fixed top-0 left-0 right-0 z-50">
       <div className="min-w-5">
         <Link to="/" className="header-link">
           <img className="hidden sm:block w-60" src={whiteLogo} />
@@ -31,16 +31,16 @@ const Header = () => {
           <span className="orders-text">Orders</span>
         </Link>
 
-        <a
-          className="relative flex gap-2.5 sm:6 items-center"
-          href="checkout.html"
+        <Link
+          className="relative flex gap-2.5 sm:gap-6 items-center"
+          to="/checkout"
         >
           <img className="w-9.5" src={cartIcon} />
           <div className="absolute text-green-900 left-4.5 bottom-3 font-black text-sm">
             3
           </div>
           <div>Cart</div>
-        </a>
+        </Link>
       </div>
     </header>
   );

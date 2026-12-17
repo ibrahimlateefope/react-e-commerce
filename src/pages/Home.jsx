@@ -4,7 +4,7 @@ import { products } from "../data/products.js";
 const ProductCard = ({ id, image, name, rating, priceCents, keywords }) => {
   return (
     <div
-      className={`flex flex-col pt-10 p-6.25 border-r border-b ${products.length === 1 ? `max-w-1/2` : `max-w-160`}`}
+      className={`flex flex-col pt-10 px-6.25 pb-6.25 border-r border-b border-gray-200 ${products.length === 1 ? "max-w-1/2" : "max-w-160"}`}
     >
       <div className="flex justify-center items-center h-45 mb-5">
         <img className="max-w-full max-h-full rounded-sm" src={image} />
@@ -46,7 +46,7 @@ const ProductCard = ({ id, image, name, rating, priceCents, keywords }) => {
         Added
       </div>
 
-      <button className="w-full h-8.25 p-2 mt-px text-white bg-[#198754] border border-transparent rounded-[5px] cursor-pointer shadow-[0_2px_5px_rgba(220,220,220,0.5)] hover:bg-[rgba(25,135,84,0.75)] active:bg-[rgba(25,135,84,0.5)] active:shadow-none">
+      <button className="w-full h-8.25 p-2 mt-px text-white bg-green-700 border border-transparent rounded-sm cursor-pointer shadow-sm hover:bg-green-700/75 active:bg-green-700/50 active:shadow-none">
         Add to Cart
       </button>
     </div>
@@ -57,12 +57,12 @@ const Home = () => {
     <>
       <Header />
 
-      <main className="mt-14">
+      <main className="mt-14 sm:mt-24">
         <section className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
           {products.map(({ id, image, name, rating, priceCents, keywords }) => {
             return (
               <ProductCard
-                id={id}
+                key={id}
                 image={image}
                 name={name}
                 rating={rating}

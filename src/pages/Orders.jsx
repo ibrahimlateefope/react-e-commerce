@@ -13,9 +13,9 @@ const Orders = () => {
 
           <div className="grid grid-cols-1 gap-12">
             {/* Order Container 1 */}
-            <div className="border border-gray-300 rounded">
+            <div className="border border-gray-300 rounded-sm">
               {/* Order Header */}
-              <div className="bg-white border-b border-gray-300 flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:px-6 sm:py-5 rounded-t leading-relaxed sm:leading-normal">
+              <div className="bg-white border-b border-gray-300 flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:px-6 sm:py-5 rounded-t-sm leading-relaxed sm:leading-normal">
                 <div className="flex flex-col sm:flex-row shrink-0">
                   <div className="grid grid-cols-[auto_1fr] sm:block mr-0 sm:mr-11 mb-2 sm:mb-0">
                     <div className="font-bold mr-1.5 sm:mr-0">
@@ -41,11 +41,11 @@ const Orders = () => {
               </div>
 
               {/* Order Details Grid */}
-              <div className="px-6 py-10 grid grid-cols-1 sm:grid-cols-[110px_1fr] lg:grid-cols-[110px_1fr_220px] gap-x-9 gap-y-15 sm:gap-y-0 pb-2 lg:pb-10 items-center">
+              <div className="px-6 pt-10 pb-2 lg:pb-10 grid grid-cols-1 sm:grid-cols-[110px_1fr] lg:grid-cols-[110px_1fr_220px] gap-x-9 gap-y-6 sm:gap-y-3 lg:gap-y-8 items-start">
                 {/* Product 1 */}
                 <div className="text-center mb-6 sm:mb-0">
                   <img
-                    className="max-w-28 sm:max-w-36 lg:max-w-28 max-h-28 sm:max-h-36 lg:max-h-28 mx-auto"
+                    className="max-w-full max-h-28 mx-auto"
                     src="images/products/athletic-cotton-socks-6-pairs.jpg"
                     alt="Socks"
                   />
@@ -59,7 +59,7 @@ const Orders = () => {
                   <div className="mb-1">Arriving on: August 15</div>
                   <div className="mb-2 sm:mb-4">Quantity: 1</div>
 
-                  <button className="text-sm w-full sm:w-36 h-9 rounded flex items-center justify-center text-white bg-green-700 border border-transparent cursor-pointer shadow-sm hover:bg-green-700/75 active:bg-green-700/50 active:shadow-none mb-2.5 sm:mb-0">
+                  <button className="text-sm w-full sm:w-36 h-9 rounded-sm flex items-center justify-center text-white bg-green-700 border border-transparent cursor-pointer shadow-sm hover:bg-green-700/75 active:bg-green-700/50 active:shadow-none mb-2.5 sm:mb-0">
                     <img
                       className="w-5 mr-2.5"
                       src="images/icons/buy-again.png"
@@ -69,9 +69,9 @@ const Orders = () => {
                   </button>
                 </div>
 
-                <div className="self-start lg:col-auto sm:col-start-2 mb-8 sm:mb-8 lg:mb-0">
+                <div className="self-start sm:col-start-2 lg:col-auto sm:mb-6 lg:mb-0">
                   <Link to="/tracking">
-                    <button className="w-full sm:w-36 lg:w-full text-sm p-2 sm:py-2 sm:px-3 text-gray-800 bg-white border border-gray-300 rounded cursor-pointer shadow-sm hover:bg-gray-50 active:bg-gray-100 active:shadow-none">
+                    <button className="w-full sm:w-36 lg:w-full text-sm p-2 sm:py-2 sm:px-3 text-gray-800 bg-white border border-gray-300 rounded-sm cursor-pointer shadow-sm hover:bg-gray-50 active:bg-gray-100 active:shadow-none">
                       Track package
                     </button>
                   </Link>
@@ -80,7 +80,7 @@ const Orders = () => {
                 {/* Product 2 */}
                 <div className="text-center mb-6 sm:mb-0">
                   <img
-                    className="max-w-28 sm:max-w-36 lg:max-w-28 max-h-28 sm:max-h-36 lg:max-h-28 mx-auto"
+                    className="max-w-full max-h-28 mx-auto"
                     src="images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg"
                     alt="T-shirt"
                   />
@@ -94,7 +94,7 @@ const Orders = () => {
                   <div className="mb-1">Arriving on: August 19</div>
                   <div className="mb-2 sm:mb-4">Quantity: 2</div>
 
-                  <button className="text-sm w-full sm:w-36 h-9 rounded flex items-center justify-center text-white bg-green-700 border border-transparent cursor-pointer shadow-sm hover:bg-green-700/75 active:bg-green-700/50 active:shadow-none mb-2.5 sm:mb-0">
+                  <button className="text-sm w-full sm:w-36 h-9 rounded-sm flex items-center justify-center text-white bg-green-700 border border-transparent cursor-pointer shadow-sm hover:bg-green-700/75 active:bg-green-700/50 active:shadow-none mb-2.5 sm:mb-0">
                     <img
                       className="w-5 mr-2.5"
                       src="images/icons/buy-again.png"
@@ -104,9 +104,9 @@ const Orders = () => {
                   </button>
                 </div>
 
-                <div className="self-start lg:col-auto sm:col-start-2 mb-16 sm:mb-8 lg:mb-0">
+                <div className="self-start sm:col-start-2 lg:col-auto sm:mb-6 lg:mb-0">
                   <Link to="/tracking">
-                    <button className="w-full sm:w-36 lg:w-full text-sm p-2 sm:py-2 sm:px-3 text-gray-800 bg-white border border-gray-300 rounded cursor-pointer shadow-sm hover:bg-gray-50 active:bg-gray-100 active:shadow-none">
+                    <button className="w-full sm:w-36 lg:w-full text-sm p-2 sm:py-2 sm:px-3 text-gray-800 bg-white border border-gray-300 rounded-sm cursor-pointer shadow-sm hover:bg-gray-50 active:bg-gray-100 active:shadow-none">
                       Track package
                     </button>
                   </Link>
@@ -115,9 +115,9 @@ const Orders = () => {
             </div>
 
             {/* Order Container 2 */}
-            <div className="border border-gray-300 rounded">
+            <div className="border border-gray-300 rounded-sm">
               {/* Order Header */}
-              <div className="bg-white border-b border-gray-300 flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:px-6 sm:py-5 rounded-t leading-relaxed sm:leading-normal">
+              <div className="bg-white border-b border-gray-300 flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:px-6 sm:py-5 rounded-t-sm leading-relaxed sm:leading-normal">
                 <div className="flex flex-col sm:flex-row shrink-0">
                   <div className="grid grid-cols-[auto_1fr] sm:block mr-0 sm:mr-11 mb-2 sm:mb-0">
                     <div className="font-bold mr-1.5 sm:mr-0">
@@ -143,10 +143,10 @@ const Orders = () => {
               </div>
 
               {/* Order Details Grid */}
-              <div className="px-6 py-10 grid grid-cols-1 sm:grid-cols-[110px_1fr] lg:grid-cols-[110px_1fr_220px] gap-x-9 pb-2 lg:pb-10 items-center">
+              <div className="px-6 pt-10 pb-2 lg:pb-10 grid grid-cols-1 sm:grid-cols-[110px_1fr] lg:grid-cols-[110px_1fr_220px] gap-x-9 gap-y-6 sm:gap-y-3 lg:gap-y-8 items-start">
                 <div className="text-center mb-6 sm:mb-0">
                   <img
-                    className="max-w-28 sm:max-w-36 lg:max-w-28 max-h-28 sm:max-h-36 lg:max-h-28 mx-auto"
+                    className="max-w-full max-h-28 mx-auto"
                     src="images/products/intermediate-composite-basketball.jpg"
                     alt="Basketball"
                   />
@@ -160,7 +160,7 @@ const Orders = () => {
                   <div className="mb-1">Arriving on: June 17</div>
                   <div className="mb-2 sm:mb-4">Quantity: 2</div>
 
-                  <button className="text-sm w-full sm:w-36 h-9 rounded flex items-center justify-center text-white bg-green-700 border border-transparent cursor-pointer shadow-sm hover:bg-green-700/75 active:bg-green-700/50 active:shadow-none mb-2.5 sm:mb-0">
+                  <button className="text-sm w-full sm:w-36 h-9 rounded-sm flex items-center justify-center text-white bg-green-700 border border-transparent cursor-pointer shadow-sm hover:bg-green-700/75 active:bg-green-700/50 active:shadow-none mb-2.5 sm:mb-0">
                     <img
                       className="w-5 mr-2.5"
                       src="images/icons/buy-again.png"
@@ -170,9 +170,9 @@ const Orders = () => {
                   </button>
                 </div>
 
-                <div className="self-start lg:col-auto sm:col-start-2 mb-16 sm:mb-8 lg:mb-0">
+                <div className="self-start sm:col-start-2 lg:col-auto sm:mb-6 lg:mb-0">
                   <Link to="/tracking">
-                    <button className="w-full sm:w-36 lg:w-full text-sm p-2 sm:py-2 sm:px-3 text-gray-800 bg-white border border-gray-300 rounded cursor-pointer shadow-sm hover:bg-gray-50 active:bg-gray-100 active:shadow-none">
+                    <button className="w-full sm:w-36 lg:w-full text-sm p-2 sm:py-2 sm:px-3 text-gray-800 bg-white border border-gray-300 rounded-sm cursor-pointer shadow-sm hover:bg-gray-50 active:bg-gray-100 active:shadow-none">
                       Track package
                     </button>
                   </Link>
