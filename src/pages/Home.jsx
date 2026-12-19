@@ -1,10 +1,21 @@
 import React from "react";
 import Header from "../components/Header";
-import { products } from "../data/products.js";
-const ProductCard = ({ id, image, name, rating, priceCents, keywords }) => {
+import fetchProducts from "../services/productServices";
+import { useState, useEffect } from "react";
+
+const ProductCard = ({
+  id,
+  image,
+  name,
+  rating,
+  priceCents,
+  keywords,
+  isSingleProduct,
+  isSingleProduct,
+}) => {
   return (
     <div
-      className={`flex flex-col pt-10 px-6.25 pb-6.25 border-r border-b border-gray-200 ${products.length === 1 ? "max-w-1/2" : "max-w-160"}`}
+      className={`flex flex-col pt-10 px-6.25 pb-6.25 border-r border-b border-gray-200 ${isSingleProduct ? "max-w-1/2" : "max-w-160"}`}
     >
       <div className="flex justify-center items-center h-45 mb-5">
         <img className="max-w-full max-h-full rounded-sm" src={image} />
@@ -53,21 +64,22 @@ const ProductCard = ({ id, image, name, rating, priceCents, keywords }) => {
   );
 };
 const Home = () => {
+  const [products, setProducts] = useState([]);
+  useEffect(() => {
+    fetchProducts(setProducts);
+  }, []);
   return (
     <>
       <Header />
 
       <main className="mt-14 sm:mt-24">
         <section className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
-          {products.map(({ id, image, name, rating, priceCents, keywords }) => {
+          {products.map((product) => {
             return (
               <ProductCard
-                key={id}
-                image={image}
-                name={name}
-                rating={rating}
-                priceCents={priceCents}
-                keywords={keywords}
+                key={product.id}
+                {...product}
+                isSingleProduct={products.length === 1}
               />
             );
           })}
