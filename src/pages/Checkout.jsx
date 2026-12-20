@@ -4,6 +4,7 @@ import CheckoutHeader from "../components/CheckoutHeader";
 const Checkout = () => {
   return (
     <>
+      <title>Checkout</title>
       <CheckoutHeader />
 
       <main className="max-w-6xl px-7.5 mt-35 mb-25 mx-auto">

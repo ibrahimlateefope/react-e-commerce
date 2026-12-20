@@ -5,6 +5,7 @@ import { Link } from "react-router";
 const Tracking = () => {
   return (
     <>
+      <title>Tracking</title>
       <Header />
 
       <main className="max-w-4xl mt-22.5 mb-25 px-7.5 mx-auto">

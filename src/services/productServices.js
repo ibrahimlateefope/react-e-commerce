@@ -1,8 +1,7 @@
 import api from "../api/axiosConfig";
 const productService = async (productSetter) => {
   try {
-    const response = await api.get("products");
-    console.log(response.data);
+    const response = await api.get("products", { expand: "product" });
     if (productSetter) {
       productSetter(response.data);
     }

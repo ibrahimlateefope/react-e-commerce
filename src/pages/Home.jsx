@@ -11,7 +11,6 @@ const ProductCard = ({
   priceCents,
   keywords,
   isSingleProduct,
-  isSingleProduct,
 }) => {
   return (
     <div

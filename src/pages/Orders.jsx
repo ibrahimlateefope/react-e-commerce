@@ -5,6 +5,7 @@ import Header from "../components/Header";
 const Orders = () => {
   return (
     <>
+      <title>Orders</title>
       <Header />
 
       <main>
