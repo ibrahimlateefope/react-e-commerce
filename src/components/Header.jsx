@@ -4,7 +4,9 @@ import mobileWhiteLogo from "../images/mobile-logo-white.png";
 import searchIcon from "../images/icons/search-icon.png";
 import cartIcon from "../images/icons/cart-icon.png";
 import { Link } from "react-router";
+import { useCart } from "../context/CartContext";
 const Header = () => {
+  const { totalQuantity, loading } = useCart();
   return (
     <header className="bg-green-900 px-6.5 py-2.5 flex justify-between items-center text-white overflow-x-hidden font-bold sm:text-2xl sm:px-10 sm:py-5 fixed top-0 left-0 right-0 z-50">
       <div className="min-w-5">
@@ -37,7 +39,13 @@ const Header = () => {
         >
           <img className="w-9.5" src={cartIcon} />
           <div className="absolute text-green-900 left-4.5 bottom-3 font-black text-sm">
-            3
+            {loading ? (
+              <span className="animate-pulse inline-block absolute bottom-1">
+                ...
+              </span>
+            ) : (
+              totalQuantity
+            )}
           </div>
           <div>Cart</div>
         </Link>

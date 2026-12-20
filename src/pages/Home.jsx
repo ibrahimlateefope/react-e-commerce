@@ -20,7 +20,7 @@ const ProductCard = ({
         <img className="max-w-full max-h-full rounded-sm" src={image} />
       </div>
 
-      <div className="line-clamp-2 min-h-10 mb-1.25 py-1 font-semibold">
+      <div className="line-clamp-2 mi-h-10 mb-1.25 py-1 font-semibold">
         {name}
       </div>
 
@@ -64,25 +64,46 @@ const ProductCard = ({
 };
 const Home = () => {
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    fetchProducts(setProducts);
+    const loadProducts = async () => {
+      await fetchProducts(setProducts);
+      setLoading(false);
+    };
+    setTimeout(function () {
+      loadProducts();
+    }, 2000);
   }, []);
+
   return (
     <>
       <Header />
 
       <main className="mt-14 sm:mt-24">
-        <section className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
-          {products.map((product) => {
-            return (
-              <ProductCard
-                key={product.id}
-                {...product}
-                isSingleProduct={products.length === 1}
-              />
-            );
-          })}
-        </section>
+        {loading ? (
+          <div className="flex flex-col justify-center items-center min-h-[70vh] gap-3">
+            <div className="relative w-14 h-14">
+              <div className="absolute inset-0 rounded-full border-4 border-green-200"></div>
+              <div className="absolute inset-0 rounded-full border-4 border-green-700 border-t-transparent animate-spin"></div>
+            </div>
+            <p className="text-gray-500 text-sm font-medium tracking-wide">
+              Loading products...
+            </p>
+          </div>
+        ) : (
+          <section className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
+            {products.map((product) => {
+              return (
+                <ProductCard
+                  key={product.id}
+                  {...product}
+                  isSingleProduct={products.length === 1}
+                />
+              );
+            })}
+          </section>
+        )}
       </main>
     </>
   );
