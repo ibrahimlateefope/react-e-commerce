@@ -132,7 +132,6 @@ const Checkout = () => {
           fetchDeliveryOptions(),
           fetchPaymentSummary(),
         ]);
-        console.log(optionsData);
         setDeliveryOptions(optionsData || []);
         setPaymentSummary(paymentsData || {});
       } catch (err) {

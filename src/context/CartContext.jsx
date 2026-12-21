@@ -14,7 +14,6 @@ export const CartProvider = ({ children }) => {
   const loadCart = useCallback(async () => {
     try {
       const response = await fetchCartItems("product");
-      console.log(response);
       setCartItems(response || []);
     } catch (err) {
       console.error(err);
