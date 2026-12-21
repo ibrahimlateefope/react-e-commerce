@@ -2,7 +2,7 @@ import React from "react";
 import Header from "../components/Header";
 import fetchProducts from "../services/productServices";
 import { useState, useEffect } from "react";
-
+import { formatCurrency } from "../helper/formatCurrency";
 const ProductCard = ({
   id,
   image,
@@ -32,7 +32,7 @@ const ProductCard = ({
         <div className="text-green-800 mt-0.75 cursor-auto">{rating.count}</div>
       </div>
 
-      <div className="font-bold mb-2.5">${(priceCents / 100).toFixed(2)}</div>
+      <div className="font-bold mb-2.5">${formatCurrency(priceCents)}</div>
 
       <div className="mb-4.25">
         <select>
@@ -71,9 +71,7 @@ const Home = () => {
       await fetchProducts(setProducts);
       setLoading(false);
     };
-    setTimeout(function () {
-      loadProducts();
-    }, 2000);
+    loadProducts();
   }, []);
 
   return (

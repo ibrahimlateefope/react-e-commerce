@@ -3,12 +3,14 @@ import logo from "../images/logo.png";
 import mobileLogo from "../images/mobile-logo.png";
 import checkoutLockIcon from "../images/icons/checkout-lock-icon.png";
 import { Link } from "react-router";
+import { useCart } from "../context/CartContext";
 
 const CheckoutHeader = () => {
+  const { totalQuantity, loading } = useCart();
   return (
-    <header className="h-15 px-7.5 bg-white flex justify-center fixed top-0 left-0 right-0 z-50 border-b border-gray-200">
+    <header className="h-15 px-4 sm:px-7.5 bg-white flex justify-center fixed top-0 left-0 right-0 z-50 border-b border-gray-200">
       <div className="w-full max-w-6xl flex items-center justify-between">
-        <div className="w-50 sm:w-auto">
+        <div className="flex-1 flex items-center justify-start">
           <Link to="/">
             <img
               className="h-6.5 hidden sm:inline-block"
@@ -22,19 +24,22 @@ const CheckoutHeader = () => {
             />
           </Link>
         </div>
-
-        <div className="flex-1 shrink-0 text-center text-xl sm:text-2xl font-medium flex justify-center mr-15 sm:mr-1.25 text-nowrap">
+        <div className="shrink-0 text-center text-lg sm:text-2xl font-medium flex justify-center whitespace-nowrap px-2">
           Checkout (
           <Link
-            className="text-green-700 no-underline cursor-pointer hover:underline"
+            className="text-green-700 no-underline cursor-pointer hover:underline px-1.5"
             to="/"
           >
-            3 items
+            {loading ? (
+              <span className="animate-pulse mx-1.5">--</span>
+            ) : (
+              totalQuantity
+            )}{" "}
+            items
           </Link>
           )
         </div>
-
-        <div className="text-right w-auto sm:w-50 flex items-center justify-end">
+        <div className="flex-1 flex items-center justify-end">
           <img className="h-8" src={checkoutLockIcon} alt="Lock" />
         </div>
       </div>
