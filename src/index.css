@@ -31,3 +31,12 @@
     @apply outline-2 outline-[#198754];
   }
 }
+
+@layer components {
+  .progress-label {
+    @apply text-gray-500;
+  }
+  .progress-label.current-status {
+    @apply text-green-700;
+  }
+}

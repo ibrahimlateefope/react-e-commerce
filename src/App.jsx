@@ -14,7 +14,7 @@ function App() {
       <Route path="/" element={<Home />} />
       <Route path="/orders" element={<Orders />} />
       <Route path="/checkout" element={<Checkout />} />
-      <Route path="/tracking" element={<Tracking />} />
+      <Route path="/tracking/:orderId/:productId" element={<Tracking />} />
     </Routes>
   );
 }

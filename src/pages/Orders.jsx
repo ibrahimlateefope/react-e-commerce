@@ -11,7 +11,7 @@ const Orders = () => {
     const loadOrders = async () => {
       try {
         const response = await fetchOrders();
-        console.log(response);
+
         setOrders(response || []);
       } catch (error) {
         console.error(error);
@@ -117,7 +117,7 @@ const Orders = () => {
                                 </div>
 
                                 <div className="self-start sm:col-start-2 lg:col-auto mb-5 sm:mb-6 lg:mb-0">
-                                  <Link to="/tracking">
+                                  <Link to={`/tracking/${id}/${productId}`}>
                                     <button className="w-full sm:w-36 lg:w-full text-sm p-2 sm:py-2 sm:px-3 text-gray-800 bg-white border border-gray-300 rounded-sm cursor-pointer shadow-sm hover:bg-gray-50 active:bg-gray-100 active:shadow-none">
                                       Track package
                                     </button>
