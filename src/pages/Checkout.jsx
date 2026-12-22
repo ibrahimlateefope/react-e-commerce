@@ -148,6 +148,7 @@ const Checkout = () => {
       <CheckoutHeader />
 
       <main className="max-w-6xl px-7.5 mt-35 mb-25 mx-auto">
+        <div className="font-bold text-2xl mb-4.5">Review your order</div>
         {(cartLoading || extrasLoading) && (
           <div className="flex flex-col justify-center items-center min-h-[70vh] gap-3">
             <div className="relative w-14 h-14">
@@ -161,8 +162,6 @@ const Checkout = () => {
         )}
         {!cartLoading && !extrasLoading && (
           <>
-            <div className="font-bold text-2xl mb-4.5">Review your order</div>
-
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-x-3 items-start">
               <div className="order-summary">
                 {deliveryOptions.length > 0 &&
