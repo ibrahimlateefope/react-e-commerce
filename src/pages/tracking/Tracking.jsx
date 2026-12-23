@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
-import Header from "../components/Header";
+import Header from "../../components/Header";
 import { Link, useParams } from "react-router";
-import { fetchTracking } from "../services/trackingServices";
-import { formatDate } from "../helper/formatDate";
+import { fetchTracking } from "../../services/trackingServices";
+import TrackingInfo from "./TrackingInfo";
+import TrackingProgressBar from "./TrackingProgressBar";
+
 const Tracking = () => {
   const { orderId, productId } = useParams();
   const [trackOrder, setTrackOrder] = useState(null);
@@ -64,44 +66,19 @@ const Tracking = () => {
           </Link>
           {trackOrder && !trackloading && trackProduct && (
             <>
-              <div className="text-2xl font-bold mb-2.5">
-                {isDelivered ? "Delivered on" : "Arriving on"}{" "}
-                {formatDate(trackProduct.estimatedDeliveryTimeMs)}
-              </div>
-
-              <div className="mb-0.75">{trackProduct.product.name}</div>
-
-              <div className="mb-0.75">Quantity: {trackProduct.quantity}</div>
-
-              <img
-                className="max-w-37.5 max-h-37.5 mt-6.25 mb-12.5"
-                src={`/${trackProduct.product.image}`}
+              <TrackingInfo
+                isDelivered={isDelivered}
+                estimatedDeliveryTimeMs={trackProduct.estimatedDeliveryTimeMs}
+                name={trackProduct.product.name}
+                quantity={trackProduct.quantity}
+                image={trackProduct.product.image}
               />
-
-              <div className="flex flex-col sm:flex-row justify-between text-base sm:text-xl font-medium mb-3.75">
-                <div
-                  className={`mb-0.75 sm:mb-0 progress-label ${isPreparing ? "current-status" : ""}`}
-                >
-                  Preparing
-                </div>
-                <div
-                  className={`mb-0.75 sm:mb-0 progress-label ${isShipped ? "current-status" : ""}`}
-                >
-                  Shipped
-                </div>
-                <div
-                  className={`mb-0.75 sm:mb-0 progress-label ${isDelivered ? "current-status" : ""}`}
-                >
-                  Delivered
-                </div>
-              </div>
-              <div className="h-6.25 w-full border border-gray-300 rounded-full overflow-hidden">
-                {/* Apply the calculated width here */}
-                <div
-                  className="h-full bg-green-700 rounded-full"
-                  style={{ width: `${deliveryPercent}%` }}
-                ></div>
-              </div>
+              <TrackingProgressBar
+                isPreparing={isPreparing}
+                isShipped={isShipped}
+                isDelivered={isDelivered}
+                deliveryPercent={deliveryPercent}
+              />
             </>
           )}
         </div>

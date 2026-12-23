@@ -20,7 +20,7 @@ export const CartProvider = ({ children }) => {
     } finally {
       setLoading(false);
     }
-  });
+  }, []);
 
   useEffect(() => {
     loadCart();
@@ -30,7 +30,7 @@ export const CartProvider = ({ children }) => {
   }, 0);
   return (
     <CartContext.Provider
-      value={{ cartItems, setCartItems, totalQuantity, loading }}
+      value={{ cartItems, setCartItems, totalQuantity, loading, loadCart }}
     >
       {children}
     </CartContext.Provider>
