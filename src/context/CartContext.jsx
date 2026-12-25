@@ -5,7 +5,7 @@ import React, {
   useState,
   useCallback,
 } from "react";
-import { fetchCartItems } from "../services/cartItemsServices";
+import { fetchCartItems, addCartItem } from "../services/cartItemsServices";
 const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
@@ -22,6 +22,16 @@ export const CartProvider = ({ children }) => {
     }
   }, []);
 
+  const addToCart = useCallback(async (productId, quantity) => {
+    try {
+      await addCartItem(productId, quantity);
+      await loadCart();
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  }, [loadCart]);
+
   useEffect(() => {
     loadCart();
   }, []);
@@ -30,7 +40,7 @@ export const CartProvider = ({ children }) => {
   }, 0);
   return (
     <CartContext.Provider
-      value={{ cartItems, setCartItems, totalQuantity, loading, loadCart }}
+      value={{ cartItems, setCartItems, totalQuantity, loading, loadCart, addToCart }}
     >
       {children}
     </CartContext.Provider>

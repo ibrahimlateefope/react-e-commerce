@@ -6,6 +6,8 @@ import OrderCard from "./OrderCard";
 const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
     const loadOrders = async () => {
       try {
@@ -14,6 +16,7 @@ const Orders = () => {
         setOrders(response || []);
       } catch (error) {
         console.error(error);
+        setError("Failed to load orders. Please try again later.");
       } finally {
         setOrdersLoading(false);
       }
@@ -40,7 +43,17 @@ const Orders = () => {
               </p>
             </div>
           )}
-          {!ordersLoading && (
+          {error && (
+            <div className="text-center mt-20 text-red-600">
+              <p>{error}</p>
+            </div>
+          )}
+          {!ordersLoading && !error && orders.length === 0 && (
+            <div className="text-center mt-20">
+              <p className="text-gray-500">No orders found.</p>
+            </div>
+          )}
+          {!ordersLoading && !error && orders.length > 0 && (
             <div className="grid grid-cols-1 gap-12">
               {orders.map((order) => (
                 <OrderCard key={order.id} {...order} />

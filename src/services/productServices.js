@@ -7,6 +7,7 @@ const productService = async (productSetter) => {
     }
   } catch (e) {
     console.error(e.message);
+    throw e;
   }
 };
 export default productService;

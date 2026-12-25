@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { formatCurrency } from "../../helper/formatCurrency";
+import { useCart } from "../../context/CartContext";
 import { formatDate } from "../../helper/formatDate";
-
+import { updateDelivery } from "./helpers/updateCartDelivery";
+import { updateQuantity } from "./helpers/updateCartQuantity";
+import { deleteOrder } from "./helpers/deleteOrder";
 const CartCard = ({
+  productId,
   image,
   name,
   priceCents,
@@ -10,7 +14,10 @@ const CartCard = ({
   deliveryOptions,
   deliveryOptionId,
 }) => {
+  const { loadCart } = useCart();
   const [selectedDate, setSelectedDate] = useState(null);
+  const [editActive, setEditActive] = useState(false);
+  const [inputQuantity, setInputQuantity] = useState(quantity);
   useEffect(() => {
     function name() {
       const selectedOption = deliveryOptions.find(
@@ -32,14 +39,35 @@ const CartCard = ({
         <div>
           <div className="font-bold mb-2">{name}</div>
           <div className="font-bold mb-1.25">${formatCurrency(priceCents)}</div>
-          <div className="text-sm">
+          <div className="text-sm flex">
             <span>
-              Quantity: <span className="quantity-label">{quantity}</span>
+              Quantity:{" "}
+              {editActive ? (
+                <input
+                  type="number"
+                  value={inputQuantity}
+                  className="border border-black rounded inline-block w-10 px-0.5"
+                  onChange={(e) => {
+                    setInputQuantity(e.target.value);
+                  }}
+                />
+              ) : (
+                <span>{quantity}</span>
+              )}
             </span>
-            <span className="text-green-700 hover:opacity-75 active:opacity-50 cursor-pointer ml-2">
+            <span
+              className="text-green-700 hover:opacity-75 active:opacity-50 cursor-pointer ml-2"
+              onClick={() => {
+                editActive ? setEditActive(false) : setEditActive(true);
+                updateQuantity(productId, inputQuantity, loadCart);
+              }}
+            >
               Update
             </span>
-            <span className="text-green-700 hover:opacity-75 active:opacity-50 cursor-pointer ml-2">
+            <span
+              className="text-green-700 hover:opacity-75 active:opacity-50 cursor-pointer ml-2"
+              onClick={(e) => deleteOrder(productId, loadCart)}
+            >
               Delete
             </span>
           </div>
@@ -60,7 +88,10 @@ const CartCard = ({
                     type="radio"
                     checked={deliveryOptionId == id}
                     className="mt-0.75 mr-1.25 cursor-pointer"
-                    name={`delivery-option-${id}`}
+                    name={`delivery-option-${productId}`}
+                    onChange={() => {
+                      updateDelivery(productId, id, loadCart);
+                    }}
                   />
                   <div>
                     <div className="font-medium mb-0.75">

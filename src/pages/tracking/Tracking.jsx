@@ -9,6 +9,7 @@ const Tracking = () => {
   const { orderId, productId } = useParams();
   const [trackOrder, setTrackOrder] = useState(null);
   const [trackloading, setTrackloading] = useState(true);
+  const [error, setError] = useState(null);
   const [trackProduct, setTrackProduct] = useState(null);
   useEffect(() => {
     const getTrackProduct = () => {
@@ -17,11 +18,10 @@ const Tracking = () => {
           (item) => item.productId === productId,
         );
         setTrackProduct(trackProductObj);
-        console.log(trackProduct);
       }
     };
     getTrackProduct();
-  }, [trackOrder]);
+  }, [trackOrder, trackloading, productId]);
 
   useEffect(() => {
     const loadTracking = async () => {
@@ -30,6 +30,7 @@ const Tracking = () => {
         setTrackOrder(response);
       } catch (err) {
         console.error(err);
+        setError("Failed to load tracking information.");
       } finally {
         setTrackloading(false);
       }
@@ -64,7 +65,28 @@ const Tracking = () => {
           >
             View all orders
           </Link>
-          {trackOrder && !trackloading && trackProduct && (
+          {trackloading && (
+            <div className="flex flex-col justify-center items-center min-h-[50vh] gap-3">
+              <div className="relative w-14 h-14">
+                <div className="absolute inset-0 rounded-full border-4 border-green-200"></div>
+                <div className="absolute inset-0 rounded-full border-4 border-green-700 border-t-transparent animate-spin"></div>
+              </div>
+              <p className="text-gray-500 text-sm font-medium tracking-wide">
+                Loading tracking...
+              </p>
+            </div>
+          )}
+          {!trackloading && error && (
+            <div className="text-center mt-20 text-red-600">
+              <p>{error}</p>
+            </div>
+          )}
+          {!trackloading && !error && !trackProduct && (
+            <div className="text-center mt-20 text-gray-500">
+              <p>Tracking information not found.</p>
+            </div>
+          )}
+          {!trackloading && !error && trackProduct && (
             <>
               <TrackingInfo
                 isDelivered={isDelivered}

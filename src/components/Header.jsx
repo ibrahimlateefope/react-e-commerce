@@ -43,9 +43,9 @@ const Header = () => {
               <span className="animate-pulse inline-block absolute bottom-1">
                 ...
               </span>
-            ) : (
+            ) : totalQuantity > 0 ? (
               totalQuantity
-            )}
+            ) : null}
           </div>
           <div>Cart</div>
         </Link>

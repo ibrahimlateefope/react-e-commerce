@@ -7,11 +7,17 @@ import { useCart } from "../../context/CartContext";
 const Home = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const { loadCart } = useCart();
   useEffect(() => {
     const loadProducts = async () => {
-      await fetchProducts(setProducts);
-      setLoading(false);
+      try {
+        await fetchProducts(setProducts);
+      } catch (err) {
+        setError("Failed to load products.");
+      } finally {
+        setLoading(false);
+      }
     };
     loadProducts();
   }, []);
@@ -30,6 +36,14 @@ const Home = () => {
             <p className="text-gray-500 text-sm font-medium tracking-wide">
               Loading products...
             </p>
+          </div>
+        ) : error ? (
+          <div className="text-center mt-20 text-red-600">
+            <p>{error}</p>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="text-center mt-20 text-gray-500">
+            <p>No products available.</p>
           </div>
         ) : (
           <section className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
